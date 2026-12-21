@@ -1,0 +1,383 @@
+{
+  "environment": {
+    "node": "v24.24.0",
+    "postgres": "PostgreSQL 19.0 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+    "platform": "linux",
+    "cpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  "method": "Prequeued synthetic 8 ms delay tasks, two worker identities in one process with four slots each, alternating order across three repeats. Scheduling latency includes preload; dispatch latency starts at worker launch. Execution latency includes DB completion. Throughput includes workers startup and polling; excludes preload and HTTP. Crash uses actual terminated child process. No production SLA.",
+  "samples": [
+    {
+      "repeat": 0,
+      "policy": "fifo",
+      "jobs": 120,
+      "workers": 2,
+      "slots": 8,
+      "elapsedMs": 216.26187599999992,
+      "throughput": 554.882821787785,
+      "schedulingMs": {
+        "median": 167.306,
+        "p95": 199.017,
+        "max": 205.154
+      },
+      "executionMs": {
+        "median": 10.386,
+        "p95": 14.741,
+        "max": 20.878
+      },
+      "highDispatchMs": {
+        "median": 171.109,
+        "p95": 203.721,
+        "max": 203.855
+      },
+      "lowDispatchMs": {
+        "median": 82.189,
+        "p95": 140.542,
+        "max": 149.625
+      }
+    },
+    {
+      "repeat": 0,
+      "policy": "priority",
+      "jobs": 120,
+      "workers": 2,
+      "slots": 8,
+      "elapsedMs": 198.5094979999999,
+      "throughput": 604.5050801549055,
+      "schedulingMs": {
+        "median": 183.974,
+        "p95": 213.909,
+        "max": 216.449
+      },
+      "executionMs": {
+        "median": 10.323,
+        "p95": 12.424,
+        "max": 16.414
+      },
+      "highDispatchMs": {
+        "median": 17.979,
+        "p95": 42.562,
+        "max": 42.822
+      },
+      "lowDispatchMs": {
+        "median": 121.097,
+        "p95": 181.839,
+        "max": 183.674
+      }
+    },
+    {
+      "repeat": 1,
+      "policy": "priority",
+      "jobs": 120,
+      "workers": 2,
+      "slots": 8,
+      "elapsedMs": 201.3669249999998,
+      "throughput": 595.9270620038525,
+      "schedulingMs": {
+        "median": 169.122,
+        "p95": 210.542,
+        "max": 214.663
+      },
+      "executionMs": {
+        "median": 10.299,
+        "p95": 12.786,
+        "max": 14.685
+      },
+      "highDispatchMs": {
+        "median": 18.584,
+        "p95": 42.087,
+        "max": 42.575
+      },
+      "lowDispatchMs": {
+        "median": 115.047,
+        "p95": 182.225,
+        "max": 183.638
+      }
+    },
+    {
+      "repeat": 1,
+      "policy": "fifo",
+      "jobs": 120,
+      "workers": 2,
+      "slots": 8,
+      "elapsedMs": 222.23280599999998,
+      "throughput": 539.9742826448405,
+      "schedulingMs": {
+        "median": 126.756,
+        "p95": 209.337,
+        "max": 210.792
+      },
+      "executionMs": {
+        "median": 9.533,
+        "p95": 46.62,
+        "max": 58.35
+      },
+      "highDispatchMs": {
+        "median": 197.127,
+        "p95": 208.952,
+        "max": 209.05
+      },
+      "lowDispatchMs": {
+        "median": 61.849,
+        "p95": 165.228,
+        "max": 175.024
+      }
+    },
+    {
+      "repeat": 2,
+      "policy": "fifo",
+      "jobs": 120,
+      "workers": 2,
+      "slots": 8,
+      "elapsedMs": 199.1292830000002,
+      "throughput": 602.6235729478315,
+      "schedulingMs": {
+        "median": 135.505,
+        "p95": 179.039,
+        "max": 181.344
+      },
+      "executionMs": {
+        "median": 9.95,
+        "p95": 14.052,
+        "max": 16.199
+      },
+      "highDispatchMs": {
+        "median": 160.519,
+        "p95": 179.85,
+        "max": 180.15
+      },
+      "lowDispatchMs": {
+        "median": 74.575,
+        "p95": 130.116,
+        "max": 140.487
+      }
+    },
+    {
+      "repeat": 2,
+      "policy": "priority",
+      "jobs": 120,
+      "workers": 2,
+      "slots": 8,
+      "elapsedMs": 207.06047799999988,
+      "throughput": 579.5408238167018,
+      "schedulingMs": {
+        "median": 182.706,
+        "p95": 218.764,
+        "max": 227.288
+      },
+      "executionMs": {
+        "median": 10.655,
+        "p95": 12.82,
+        "max": 15.838
+      },
+      "highDispatchMs": {
+        "median": 20.96,
+        "p95": 46.973,
+        "max": 48.194
+      },
+      "lowDispatchMs": {
+        "median": 128.5,
+        "p95": 186.643,
+        "max": 195.619
+      }
+    }
+  ],
+  "crash": {
+    "leaseMs": 500,
+    "reclaimMs": 521.9182430000001,
+    "completedMs": 1723.5703560000002,
+    "attemptOutcomes": [
+      "lost",
+      "succeeded"
+    ]
+  },
+  "plans": {
+    "fixture": 10000,
+    "eligible": 500,
+    "query": "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT id FROM jobs WHERE state='queued' AND available_at<=clock_timestamp() ORDER BY priority DESC,available_at,created_at,id LIMIT 1",
+    "indexed": {
+      "Plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 0.29,
+        "Total Cost": 0.69,
+        "Plan Rows": 1,
+        "Plan Width": 36,
+        "Actual Startup Time": 1.48,
+        "Actual Total Time": 1.48,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Shared Hit Blocks": 440,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 1,
+        "Shared Written Blocks": 1,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Only Scan",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Scan Direction": "Forward",
+            "Index Name": "queue_priority",
+            "Relation Name": "jobs",
+            "Alias": "jobs",
+            "Startup Cost": 0.29,
+            "Total Cost": 1337.51,
+            "Plan Rows": 3333,
+            "Plan Width": 36,
+            "Actual Startup Time": 1.479,
+            "Actual Total Time": 1.479,
+            "Actual Rows": 1,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Filter": "(available_at <= clock_timestamp())",
+            "Rows Removed by Filter": 9000,
+            "Heap Fetches": 164,
+            "Index Searches": 1,
+            "Shared Hit Blocks": 440,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 1,
+            "Shared Written Blocks": 1,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 75,
+        "Shared Read Blocks": 2,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.23,
+      "Triggers": [],
+      "Execution Time": 1.495
+    },
+    "sequential": {
+      "Plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 355.67,
+        "Total Cost": 355.67,
+        "Plan Rows": 1,
+        "Plan Width": 36,
+        "Actual Startup Time": 1.221,
+        "Actual Total Time": 1.221,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Disabled": false,
+        "Shared Hit Blocks": 164,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 355.67,
+            "Total Cost": 364,
+            "Plan Rows": 3333,
+            "Plan Width": 36,
+            "Actual Startup Time": 1.22,
+            "Actual Total Time": 1.221,
+            "Actual Rows": 1,
+            "Actual Loops": 1,
+            "Disabled": false,
+            "Sort Key": [
+              "priority DESC",
+              "available_at",
+              "created_at",
+              "id"
+            ],
+            "Sort Method": "top-N heapsort",
+            "Sort Space Used": 25,
+            "Sort Space Type": "Memory",
+            "Shared Hit Blocks": 164,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "jobs",
+                "Alias": "jobs",
+                "Startup Cost": 0,
+                "Total Cost": 339,
+                "Plan Rows": 3333,
+                "Plan Width": 36,
+                "Actual Startup Time": 0.009,
+                "Actual Total Time": 1.174,
+                "Actual Rows": 500,
+                "Actual Loops": 1,
+                "Disabled": false,
+                "Filter": "((state = 'queued'::text) AND (available_at <= clock_timestamp()))",
+                "Rows Removed by Filter": 9500,
+                "Shared Hit Blocks": 164,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 2,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.073,
+      "Triggers": [],
+      "Execution Time": 1.231
+    }
+  }
+}
